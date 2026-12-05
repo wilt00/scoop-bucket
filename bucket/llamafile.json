@@ -1,10 +1,10 @@
 {
     "description": "Distribute and run LLMs with a single file.",
     "license": "Apache-2.0",
-    "url": "https://github.com/Mozilla-Ocho/llamafile/releases/download/0.10.6/llamafile-0.10.6.zip",
-    "hash": "1d0aacce58bb2254adb8b80abf69e4dfbd7dfa530defc0fcca37ce239217e5dc",
-    "extract_dir": "home\\mala\\releases\\0.10.6\\llamafile-0.10.6",
-    "version": "0.10.6",
+    "url": "https://github.com/Mozilla-Ocho/llamafile/releases/download/0.10.7/llamafile-0.10.7.zip",
+    "hash": "72fee218c3d3a439b255fb9d1cf0ae9eed2326798699fcfe73f274ff8f1e1d4d",
+    "extract_dir": "home\\mala\\releases\\0.10.7\\llamafile-0.10.7",
+    "version": "0.10.7",
     "homepage": "https://github.com/Mozilla-Ocho/llamafile",
     "bin": [
         "bin\\diffusionfile.exe",
