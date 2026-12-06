@@ -18,16 +18,5 @@
             "bin\\siril.exe",
             "Siril"
         ]
-    ],
-    "checkver": {
-        "url": "https://siril.org/download/",
-        "regex": "siril-(.+)_win\\.zip"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://free-astro.org/download/siril-$version_win.zip"
-            }
-        }
-    }
+    ]
 }
