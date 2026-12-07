@@ -19,7 +19,7 @@ scoop install wilt00/<app_name>
 |[as-cmd](https://github.com/mkckr0/audio-share)|0.3.4|Audio Share command line client; share Windows/Linux audio to Android phone over network.
 |[audio-share](https://github.com/mkckr0/audio-share)|0.3.4|Audio Share GUI client; share Windows/Linux audio to Android phone over network.
 |[avvie](https://github.com/Taiko2k/Avvie)|2.4.8.1|Utility for quickly cropping images. (Unofficial Windows port)
-|[axelchat](https://github.com/3dproger/AxelChat)|0.49.0|Displays chats from multiple services in one window.
+|[axelchat](https://github.com/3dproger/AxelChat)|0.50.0|Displays chats from multiple services in one window.
 |[better-cleartype-tuner](https://github.com/bp2008/BetterClearTypeTuner)|1.7|A better way to configure ClearType font smoothing on Windows 10.
 |[bined](https://bined.exbin.org)|0.2.5|Free and open source binary/hex viewer/editor and component written in Java.
 |[cadoodle](https://cadoodlecad.com)|0.50.010|A drag-and-drop CAD package for beginners.
@@ -52,7 +52,7 @@ scoop install wilt00/<app_name>
 |[openpiano](https://www.justagwas.com/projects/openpiano)|2.0.2|Desktop piano playable with a keyboard, mouse, or MIDI device.
 |[ovrley](https://www.ovrley.cc)|3.6.6|Build telemetry overlay for videos from GPX, FIT and SRT activity data.
 |[paulstretch](https://hypermammut.sourceforge.net/paulstretch)|2.2.2|Paul's Extreme Sound Stretch.
-|[pdfcraft](https://getartcraft.com/apps/pdfcraft)|0.19.0|An open-source reimplementation of Adobe Acrobat built in pure Rust
+|[pdfcraft](https://getartcraft.com/apps/pdfcraft)|0.23.2|An open-source reimplementation of Adobe Acrobat built in pure Rust
 |[podsync-nightly](https://github.com/mxpv/podsync)|2026-12-01|Turn YouTube or Vimeo channels, users, or playlists into podcast feeds - nightly build.
 |[podsync](https://github.com/mxpv/podsync)|2.8.0|Turn YouTube or Vimeo channels, users, or playlists into podcast feeds.
 |[printrun](https://github.com/kliment/Printrun)|2.2.0|Pure Python 3d printing host software. Pronterface: GUI; Pronsole: CLI.
