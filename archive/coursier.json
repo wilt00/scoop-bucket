@@ -13,8 +13,9 @@
         "COURSIER_JVM_CACHE": "${env:LOCALAPPDATA}\\Coursier\\Cache\\v1\\jvm"
     },
     "checkver": {
-        "url": "https://github.com/coursier/coursier/releases",
-        "regex": "tag/v([\\w\\.-]+)"
+        "github": "https://api.github.com/repos/coursier/coursier/releases",
+        "jsonpath": "$[*].tag_name",
+        "regex": "(?<![\\w.-])v([\\w.-]+)"
     },
     "autoupdate": {
         "url": "https://github.com/coursier/coursier/releases/download/v$version/coursier#/coursier.jar"

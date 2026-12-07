@@ -17,7 +17,7 @@ The `wiki/` directory is a local checkout of Scoop's wiki and contains the autho
 - `wiki/Pre-Post-(un)install-scripts.md`
 - `wiki/Persistent-data.md`
 
-Prefer this repository-local documentation over assumptions about Scoop behavior.
+Prefer this repository-local documentation over assumptions about Scoop behavior. The wiki checkout may predate the installed Scoop release; confirm changed behavior against the matching local Scoop source and release notes, especially the Scoop 0.6.0 GitHub checkver and metadata changes documented below.
 
 ## Property placement and architecture
 
@@ -32,7 +32,7 @@ Prefer this repository-local documentation over assumptions about Scoop behavior
 
 ## Version checks
 
-Always use Scoop's standard GitHub checkver when the app is hosted on Github, as this allows Scoop to manage required API authentication and rate limiting.
+Always use explicit GitHub mode when the version source is GitHub, so Scoop can manage API authentication. Use `checkver.github`, not `checkver.url`, for GitHub repository or API URLs. The shorthand `"checkver": "github"` remains valid when `homepage` is the repository URL.
 
 ```json
 "checkver": {
@@ -40,15 +40,31 @@ Always use Scoop's standard GitHub checkver when the app is hosted on Github, as
 }
 ```
 
-When the standard GitHub checkver regex is insufficient to extract a version, for example because multiple apps are released in the same repository, use a custom `jsonpath` and `regex` to extract the version from the upstream release feed or release page HTML. For example:
+In Scoop 0.6.0, a repository URL selects release-page HTML without a token and the GitHub API with a token. API mode defaults to `jsonpath: "$.tag_name"` and `regex: "(?:v|V)?([\\d.-]+)"`; HTML mode defaults to `/releases/tag/(?:v|V)?([\d.-]+)`. A custom regex containing HTML paths or attributes will fail against an extracted API tag. For custom tag checks, prefer an explicit API endpoint, JSONPath, and tag-only regex so the response format does not depend on authentication:
+
+```json
+"checkver": {
+    "github": "https://api.github.com/repos/owner/repo/releases/latest",
+    "jsonpath": "$.tag_name",
+    "regex": "^product-v([\\d.]+)$"
+}
+```
+
+For release lists, nightly tags, or asset-derived versions, preserve the intended endpoint and explicitly select its fields rather than accepting the single-release default `$.tag_name`. For example:
 
 ```json
 "checkver": {
     "github": "https://api.github.com/repos/owner/repo/releases",
     "jsonpath": "$[*].tag_name",
-    "regex": "\"product-v([\\d.]+)\""
+    "regex": "(?<![\\w.-])product-v([\\d.]+)(?![\\w.-])"
 }
 ```
+
+JSONPath returns a bare value for a single result and serialized JSON for multiple results; do not require surrounding JSON quotes in a regex that must support both. For asset-derived versions, select `$[*].assets[*].browser_download_url` and preserve the named captures needed by autoupdate. GitHub Actions workflow endpoints can also use `github` with an explicit JSONPath such as `$.workflow_runs[0].id`.
+
+For `checkver.script`, Scoop 0.6.0 skips the default GitHub JSONPath but still applies its default regex unless overridden. Supply an explicit regex for structured script output; any explicitly configured JSONPath applies to the script's output, not its input. Scripts now run even when the URL fetch fails, so scripts that consume `$page` must reject missing or invalid input rather than emit a plausible fallback version.
+
+Test custom GitHub checks both with a token and without one. Token sources, in precedence order, are `SCOOP_GH_TOKEN`, Scoop's `gh_token` configuration, `GH_TOKEN`, and `GITHUB_TOKEN`; clearing one environment variable may not disable API authentication. Keep test overrides process-local and never print tokens or change the user's configuration.
 
 When release order is not reliable or version selection requires semantic comparison, use a short `checkver.script` to filter, cast versions to `[version]`, sort, and return the result rather than trusting feed order.
 
@@ -56,7 +72,11 @@ Keep regexes constrained to the intended tags or assets, escape literal filename
 
 When creating a manifest with `checkver` and `autoupdate`, or changing its `version`, `url`, `hash`, `checkver`, `autoupdate`, or URL/hash architecture mapping, **always run `checkver.ps1 -Update -Force`**; a version-only check or schema validation is not a substitute. Do not rerun checkver for changes limited to unrelated fields such as `persist`, `notes`, `bin`, or `description`; test those changes directly instead. Before a required checkver run, ensure each URL has a corresponding nonempty `hash` entry. If the hash is not yet known, use a temporary 64-character zero placeholder (`"hash": "0000000000000000000000000000000000000000000000000000000000000000"`), one per URL for URL arrays or one in each architecture block with a URL. An empty string (`"hash": ""`) does not work: Scoop treats it as missing and may try to update a nonexistent `architecture` block. Confirm that checkver replaces every placeholder; review the resulting version, URL, hash, and diff. Never leave placeholder hashes in a finished manifest.
 
+For checkver-only compatibility maintenance that intentionally retains the recorded package versions, run the required forced autoupdate on temporary copies of the changed manifests. Review the generated versions, URLs, captures, and independently verified hashes without importing unrelated version bumps into the working manifests. Remove only test-created temporary files and cache entries afterward.
+
 For manifests intentionally pinned to a particular version, omit both `checkver` and `autoupdate`. Add concise `notes` explaining a non-obvious pin. Sometimes this is because the upstream release is old and we no longer expect it to be updated; sometimes it is because we intentionally want to avoid newer releases. In this latter case, include the version number in the manifest name following the Scoop Versions bucket convention: `<manifest-name><major>` with no separator, e.g. `appname2` for a manifest pinned to version 2.x.
+
+Scoop 0.6.0 resolves `app@version` using the optional SQLite cache (disabled by default), then bucket Git history (`use_git_history`, enabled by default), then autoupdate generation as a fallback. No manifest conversion is needed. Do not replace intentionally maintained versioned manifests with `app@version` installs: a forced update of an `@version` pin now upgrades to bucket HEAD.
 
 ## Autoupdate hashes
 
@@ -80,7 +100,7 @@ or:
 }
 ```
 
-Otherwise, put `hash` in the matching architecture block, including for single-architecture manifests. Do not duplicate identical configuration across architectures. If upstream publishes no qualifying checksum, let Scoop download and hash the asset. Always inspect the checksum file, verify it against the download, and test autoupdate.
+Otherwise, put `hash` in the matching architecture block, including for single-architecture manifests. Do not duplicate identical configuration across architectures. If upstream publishes no qualifying checksum, omit hash-source configuration and compute or verify the hash from the downloaded asset. Scoop's implicit GitHub hash mode may use API asset digests during autoupdate, even without an explicit hash configuration; independently download and hash the exact asset rather than treating that result as an upstream checksum or sufficient verification. Do not explicitly configure `hash.mode: "github"` to bypass this policy, even though Scoop 0.6.0 now permits it in the schema. Always inspect any qualifying checksum file, verify it against the download, and test autoupdate.
 
 ## Runtime dependencies
 
@@ -122,7 +142,7 @@ Use the corresponding versioned manifest for a higher minimum (for example, `jav
 
 - Always prefer an upstream standalone binary or portable archive over an installer. If a new package is available only through executable installers, stop and ask the user for confirmation before continuing to create the manifest.
 - Prefer Scoop's native `extract_dir`, `extract_to`, and MSI extraction behavior over custom extraction scripts.
-- Use `extract_to` when an archive contains files such as `manifest.json` that would collide with Scoop's own metadata.
+- Scoop 0.6.0 writes its metadata as `scoop-manifest.json` and `scoop-install.json`, and reads legacy unprefixed filenames as a fallback for existing installs. App-shipped `manifest.json` and `install.json` no longer require `extract_to` solely to avoid a metadata collision. Keep `extract_to` when the layout actually requires it. When scripts need Scoop metadata, prefer `installed_manifest` and `install_info` over hard-coded filenames so legacy installs remain readable.
 - For archives served through a query-string URL such as `https://example.org/download/?f=app-1.0.zip`, Scoop derives the local filename from the URL path (`download`), not the `f` parameter. Without a `.zip` filename, it may download and verify the archive but skip extraction, leaving the installation incomplete. Append a filename fragment (`#/app-1.0.zip`) to both the manifest URL and its autoupdate URL template; verify with a real install, not just a successful hash check or `checkver` run.
 - Rename a downloaded executable with a URL fragment such as `#/program.exe` instead of adding a rename script or an unnecessarily complex aliased `bin` entry. Do not add a URL fragment when the upstream URL already downloads the file under the desired name.
 - Put an architecture-dependent `extract_dir` in each architecture entry, but do not duplicate an invariant `extract_dir` in `autoupdate`.
@@ -147,7 +167,8 @@ Use the corresponding versioned manifest for a higher minimum (for example, `jav
 
 ## Source availability
 
-- Clone the authoritative source repository locally; do not explore a Git repository through web pages or raw-file HTTP requests.
+- Clone the authoritative source repository locally, or reuse an existing local checkout; do not explore a Git repository through web pages or raw-file HTTP requests.
+- Use `gh release view`, `gh api`, or `gh pr view` for GitHub release, asset, and PR metadata. Never fetch GitHub pages with general purpose web page tooling. Inspect repository files, commits, and diffs locally.
 
 ## Running checkver
 
