@@ -42,7 +42,7 @@ scoop install wilt00/<app_name>
 |[freepiano1](https://freepiano.tiwb.com/en/)|1.8|Virtual MIDI keyboard and VST host.<br />This manifest is pinned to version 1.8, the final release with published source code.
 |[gms-audiogroup-extract](https://github.com/iDestyKK/GMS_AudioGroup_Extract)|1.0.0|This will extract the file contents from GameMaker Studio files like "audiogroup1.dat".
 |[graalvm-oracle-21jdk-isolate](https://www.graalvm.org)|21.0.12|Oracle GraalVM; manifest does not modify environment variables.
-|[kirastudio](https://kirastudio.org)|1.1.2|A lightweight, cross-platform music studio built for clarity, automation, and sound creation.
+|[kirastudio](https://kirastudio.org)|1.1.3|A lightweight, cross-platform music studio built for clarity, automation, and sound creation.
 |[llamafile](https://github.com/Mozilla-Ocho/llamafile)|0.10.7|Distribute and run LLMs with a single file.
 |[lumafly](https://themulhima.github.io/Lumafly)|3.3.0.0|A cross platform mod manager for Hollow Knight. Formerly known as Scarab+.
 |[moonflow](https://github.com/Amethyst-szs/MoonFlow)|1.4.1|Modding application for Super Mario Odyssey, specializing in text editing and event flowcharts.
@@ -65,7 +65,7 @@ scoop install wilt00/<app_name>
 |[soupault](https://soupault.net)|5.3.0|HTML manipulation tool.
 |[taskwarrior](https://taskwarrior.org)|3.5.0.7|Command-line task list management utility; Windows fork, nightly build
 |[tic-80-nightly](https://tic80.com)|48396562201|A fantasy computer for making, playing and sharing tiny games. Unstable nightly builds.
-|[tikz-editor](https://tikz.dev/editor)|1.3.0|WYSIWYG editor for TikZ diagrams in LaTeX.
+|[tikz-editor](https://tikz.dev/editor)|1.4.0|WYSIWYG editor for TikZ diagrams in LaTeX.
 |[tilf](https://github.com/danterolle/tilf)|0.5|Tilf (Tiny Elf) is a simple yet powerful pixel art editor.
 |[transcribefile](https://github.com/mozilla-ai/llamafile/tree/main/transcribefile)|0.10.7|Single-file speech-to-text tool supporting modern GGUF speech models.<br />Speech model weights need to be downloaded separately.
 |[uwidgets](https://github.com/creewick/uWidgets)|0.6.0|Standalone .NET application with a variety of customizable widgets.
