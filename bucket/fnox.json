@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/lukesampson/scoop/master/schema.json",
-    "version": "1.55.0",
+    "version": "1.58.0",
     "description": "Encrypted/remote secret manager.",
     "homepage": "https://fnox.jdx.dev",
     "license": "MIT",
@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jdx/fnox/releases/download/v1.55.0/fnox-x86_64-pc-windows-msvc.zip",
-            "hash": "722d54b039458be3a6f1c99310043a6ed4b729e6b081db39c5aac658ddb51892"
+            "url": "https://github.com/jdx/fnox/releases/download/v1.58.0/fnox-x86_64-pc-windows-msvc.zip",
+            "hash": "7192f6f3e1858d8c6148552a51a7c13f338c7e8cb1963f981bc87fed6f4c535b"
         },
         "arm64": {
-            "url": "https://github.com/jdx/fnox/releases/download/v1.55.0/fnox-aarch64-pc-windows-msvc.zip",
-            "hash": "e416941bebd84dbab6ce1c40dda9427ac9f8e9e6344b0cbaacaa2a8630e61c09"
+            "url": "https://github.com/jdx/fnox/releases/download/v1.58.0/fnox-aarch64-pc-windows-msvc.zip",
+            "hash": "08e2ebb57846ca23659d22bdb13fde0bd9d14ddbdd8b8c15c01a8ac86ce46740"
         }
     },
     "bin": "fnox.exe",
